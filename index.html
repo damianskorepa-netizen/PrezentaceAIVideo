@@ -1,0 +1,286 @@
+<!DOCTYPE html><html lang="cs"><head><meta charset="utf-8"><title>Jak využívám AI ve videu</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@font-face{font-family:'Inter';src:url(fonts/inter-latin-wght-normal.woff2) format('woff2');font-weight:100 900;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Inter';src:url(fonts/inter-latin-ext-wght-normal.woff2) format('woff2');font-weight:100 900;unicode-range:U+0100-02AF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Space Grotesk';src:url(fonts/space-grotesk-latin-wght-normal.woff2) format('woff2');font-weight:300 700;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Space Grotesk';src:url(fonts/space-grotesk-latin-ext-wght-normal.woff2) format('woff2');font-weight:300 700;unicode-range:U+0100-02AF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+section { padding:128px; background:#111113; color:#F2EEE8; font-family:'Inter', Arial, sans-serif; }
+section.accent { background:#FF5A36; }
+h1, h2, h3 { font-family:'Space Grotesk', Arial, sans-serif; margin:0; color:#F2EEE8; }
+h1 { font-size:120px; line-height:1.02; font-weight:700; letter-spacing:-2px; }
+h2 { font-size:72px; line-height:1.08; font-weight:700; letter-spacing:-1px; margin-bottom:40px; }
+h3 { font-size:32px; line-height:1.2; font-weight:600; margin-bottom:12px; }
+p { font-size:28px; line-height:1.45; color:#B8B2A8; margin:0 0 20px 0; }
+.eyebrow { font-family:'Space Grotesk', Arial, sans-serif; font-size:24px; letter-spacing:3px; text-transform:uppercase; color:#FF5A36; margin-bottom:20px; font-weight:600; }
+.lead { font-size:36px; line-height:1.35; color:#E4DFD8; margin-top:32px; }
+.small { font-size:24px; color:#8E887F; }
+.ink { color:#1A0E0A; }
+section.accent .eyebrow { color:#1A0E0A; }
+
+/* statement */
+section.statement { display:flex; flex-direction:column; justify-content:center; }
+section.statement h1 { font-size:180px; }
+
+/* full-bleed video */
+section.full { padding:0; }
+.bleed { position:absolute; left:0; top:0; width:1920px; height:1080px; object-fit:cover; }
+.scrim { position:absolute; left:0; top:0; width:1920px; height:1080px; background:linear-gradient(0deg, rgba(17,17,19,.92) 0%, rgba(17,17,19,.35) 55%, rgba(17,17,19,0) 100%); }
+.scrim-left { position:absolute; left:0; top:0; width:1920px; height:1080px; background:linear-gradient(90deg, rgba(17,17,19,.92) 0%, rgba(17,17,19,.6) 38%, rgba(17,17,19,0) 65%); }
+.cover-text { position:absolute; left:128px; bottom:128px; width:1400px; }
+.over { position:absolute; left:128px; top:128px; width:700px; }
+.over p { color:#D9D3CB; }
+
+/* split */
+section.split { display:flex; flex-direction:row; gap:80px; align-items:center; }
+.col { width:620px; flex:none; }
+.split > .media { width:964px; height:640px; object-fit:cover; border-radius:12px; background:#1E1D22; }
+.duo { display:flex; gap:24px; width:964px; }
+.duo .media { width:470px; height:720px; object-fit:cover; border-radius:12px; }
+
+/* galleries */
+.trio, .pair, .quad { display:flex; gap:24px; }
+.fig { display:flex; flex-direction:column; flex:1; }
+.trio .media { width:539px; height:400px; object-fit:cover; border-radius:12px; }
+.pair .media { width:820px; height:520px; object-fit:cover; border-radius:12px; }
+.quad .media { width:398px; height:500px; object-fit:cover; border-radius:12px; }
+.cap { font-size:24px; color:#8E887F; margin-top:16px; }
+
+/* workflow */
+.flow { display:flex; gap:20px; margin-top:24px; }
+.step { flex:1; background:#1C1B20; border-top:4px solid #FF5A36; border-radius:10px; padding:32px 28px; }
+.step p { font-size:24px; }
+.num { font-family:'Space Grotesk', Arial, sans-serif; font-size:44px; color:#FF5A36; font-weight:700; margin-bottom:12px; }
+
+/* cards */
+.grid { display:grid; grid-template-columns:1fr 1fr; gap:24px; margin-bottom:32px; }
+.card { background:#1C1B20; border-radius:10px; padding:32px 36px; border-left:4px solid #FF5A36; }
+.card p { font-size:26px; margin:0; }
+
+/* motion */
+@keyframes rise { from { opacity:0; transform:translateY(24px); } }
+h1, h2 { animation:rise .6s ease-out both; }
+.step, .card { animation:rise .6s ease-out both; }
+.step:nth-child(2), .card:nth-child(2) { animation-delay:.1s; }
+.step:nth-child(3), .card:nth-child(3) { animation-delay:.2s; }
+.step:nth-child(4), .card:nth-child(4) { animation-delay:.3s; }
+.step:nth-child(5) { animation-delay:.4s; }
+
+/* text panel over full-bleed video (no overlay covering the clip) */
+.panel { background:rgba(17,17,19,.78); border-radius:12px; padding:40px 48px; }
+.over.panel { left:96px; top:96px; width:720px; }
+.cover-text.panel { left:96px; bottom:96px; width:1300px; }
+
+html,body{margin:0;height:100%;background:#000;overflow:hidden}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:0 0}
+#stage>section{position:absolute;inset:0;width:1920px;height:1080px;box-sizing:border-box;overflow:hidden;display:none}
+#stage>section.active{display:block}
+#stage>section.active.split{display:flex}
+#stage>section.active.statement{display:flex}
+section aside{display:none}
+section *{box-sizing:border-box}
+section video.media, section video.bleed{display:block}
+#hud{position:fixed;right:16px;bottom:12px;font:14px Inter,Arial,sans-serif;color:#666;opacity:0;transition:opacity .3s}
+body:hover #hud{opacity:1}
+</style></head><body>
+<div id="stage">
+<section id="cover" class="dark full" data-transition="fade">
+<img class="bleed" style="position:absolute;left:0;top:0;width:1920px;height:1080px;object-fit:cover" src="media/76e13707580a7de515ee73593174d9c0.jpg" data-video="media/dac196f16534e855a416d32a78bcd7a5.mp4" alt="Monstrum z Form Factory sedí v posilovně">
+<div class="cover-text panel">
+<p class="eyebrow">Damián Skořepa · compositing &amp; postprodukce</p>
+<h1>Jak využívám AI ve videu</h1>
+<p class="lead">Od ručního rotoscopingu ke generovaným scénám a vlastním aplikacím</p>
+</div>
+<aside>Úvod: kdo jsem a co budu ukazovat. Nejdřív řemeslo bez AI, pak projekty, kde AI postupně převzala čím dál větší část práce.</aside>
+</section>
+
+<section id="bezai" class="accent statement">
+<p class="eyebrow ink">Část 1</p>
+<h1 class="ink">Bez AI</h1>
+<p class="lead ink">Rotoscoping, keying a compositing ručně, snímek po snímku</p>
+</section>
+<section id="kosice" class="dark split">
+<div class="col">
+<p class="eyebrow">Klip Košice</p>
+<h2 style="translate:0 1px">Rotoscoping ručně</h2>
+<p>Postavy vyřezané maskou snímek po snímku. Animované garbage matte, Rotobrush, Refine Edge.</p>
+<p>Hodiny práce na pár sekund záběru, ale tady jsem se naučil, jak má čistý okraj vypadat.</p>
+</div>
+<img class="media" alt="Záběr z klipu Košice (doplnit)">
+<aside>Sem doplnit still nebo kousek klipu Košice, na discích jsem ho nenašel.</aside>
+</section>
+<section id="accolade" class="dark">
+<p class="eyebrow">GymBeam</p>
+<h2>Keying a compositing</h2>
+<p>Kombinace podle záběru: roto, Keylight, Key Cleaner, Advanced Spill Suppressor a masky.</p>
+<div class="pair">
+<div class="fig"><img class="media" src="media/1d8b2d52980e88a6b14a1d5696aaaaab.jpg" alt="GymBeam: výsledné video" data-video="media/a92ce2ed6a3466f18fe6e6afa5074b56.mp4" data-video-start="click" data-video-sound="on" data-video-loop="off" data-video-still="clip" id="8397415b" style="width:810px;height:461px;flex:0 0 auto;transform:translate(12px, 0);box-sizing:border-box"><p class="cap">Alfa - Maska ideální k posílání mezi počítači</p></div>
+<div class="fig"><img class="media" style="height:440px" src="media/e31be34f7f8605c186793b3152da7c62.jpg" data-video="media/7fc53de8bb79fe377ad866992fba8f69.mp4" alt="GymBeam: modelka po klíčování na pozadí s Vltavou"><p class="cap">Náhled klíče na fotce místo solidu, aby byly líp vidět hrany</p></div>
+</div>
+<p class="small" style="margin-top:24px">Hotový spot: <a href="https://www.youtube.com/watch?v=oAvRhD9zr8s" style="color:#FF5A36">youtube.com/watch?v=oAvRhD9zr8s</a></p>
+<aside>GymBeam: klíčování modelek a jejich zasazení do nového pozadí. Proxy DNxHR, LUT od coloristy, 16 bitů. Klasická postprodukce, žádná generace.</aside>
+</section>
+
+<section id="rozhlas" class="dark">
+<p class="eyebrow">Český rozhlas</p>
+<h2>Hodiny</h2>
+<p>Retuše, světelné záblesky a zrno. Content-Aware Fill a čištění plate v After Effects.</p>
+<div class="trio">
+<div class="fig"><img class="media" src="media/d38e593cdc43792cd26c4a6b8ecfb261.jpg" alt="Původní záběr hodin před retuší"><p class="cap">Před retuší</p></div>
+<div class="fig"><img class="media" src="media/3ed2e6c1f313177782138c60c7813e43.jpg" data-video="media/2333b56f8c3918caca7dd94a9b5f984d.mp4" alt="Detail hodin po retuši"><p class="cap">Po retuši paint out stativu</p></div>
+<div class="fig"><img class="media" src="media/b8d8c9f32ed0d58283680c37915253f3.jpg" data-video="media/d946323dd18f1e01391ef7d0c526564a.mp4" alt="Druhý záběr hodin se zablesknutím" style="transform:translate(-1px, 0)"><p class="cap">Druhý záběr se zábleskem</p></div>
+</div>
+<aside>Spot pro Český rozhlas, práce s hodinami: retuš, blesky, zrno.</aside>
+</section>
+
+<section id="ai" class="accent statement">
+<p class="eyebrow ink">Část 2</p>
+<h1 class="ink">AI vstupuje do hry</h1>
+<p class="lead ink">Generování obrázků i videa, ale pořád v rukou compositora</p>
+</section>
+<section id="workflow" class="dark">
+<p class="eyebrow">Workflow</p>
+<h2>Od zadání k hotovému záběru</h2>
+<div class="flow">
+<div class="step" style="translate:-17px 0"><p class="num">01</p><h3>Zdroj</h3><p>Zadání a materiály: textové, obrazové, představa klienta.</p></div>
+<div class="step" style="translate:1px 0"><p class="num">02</p><h3>Obrazový generátor</h3><p>Google Flow, Nano Banana. Generace z fotek či z textu.</p></div>
+<div class="step"><p class="num">03</p><h3>Video generátor</h3><p>Seedance 2.5, Kling 3.0. V Dreamině 720p náhled před plnou generací.</p></div>
+<div class="step"><p class="num">04</p><h3>After Effects</h3><p>Compositing, tracking, retuše, grading. Tady záběr vzniká.</p></div>
+<div class="step"><p class="num">05</p><h3>Pomocné programy</h3><p>Topaz: slow motion, upscale a dočištění.</p></div>
+</div>
+<aside>Dreamina má výhodu v tom, že vidím 720p náhled dřív, než pustím drahou generaci. Ušetří to spoustu kreditů a pokusů.</aside>
+</section>
+
+<section id="kostlivec" class="dark split">
+<div class="col">
+<p class="eyebrow">Form Factory · 1. spot</p>
+<h2>Ruce kostlivce</h2>
+<p>Natočená smrtka, generované kostěné ruce. Screenshot ze záběru, úprava v Photoshopu, generování kostí, ořez na 1080p 24 fps, rozhýbání v Higgsfieldu a složení v AE.</p>
+<p class="small">Pozor na fps a délky: kratší záběry drží pohyb líp.</p>
+</div>
+<div class="duo">
+<img class="media tall" src="media/1cfa55d534c586957e187a341e7f854f.jpg" alt="Smrtka s generovanýma kostěnýma rukama" data-crop="1 100% 50%" style="transform:translate(-54px, 0)">
+<img class="media tall" src="media/27d678e6c0cf50798eef01f7f8512148.jpg" data-video="media/8f535cee1c4c0d8c22ff357d96fac1ef.mp4" alt="Smrtka si kostěnou rukou zakrývá tvář" style="height:720px;flex:0 0 auto;width:543px;box-sizing:border-box">
+</div>
+<aside>První AI projekt pro Form Factory. AI jen na ruce, zbytek je natočený a složený klasicky.</aside>
+</section>
+<section id="monstrum" class="dark full">
+<img class="bleed" src="media/76e13707580a7de515ee73593174d9c0.jpg" data-video="media/dac196f16534e855a416d32a78bcd7a5.mp4" alt="Monstrum sedí v posilovně za cvičencem" style="position:absolute;width:1920px;height:1080px;object-fit:cover;top:50%;left:50%;transform:translate(-50%, -50%)">
+<div class="over panel">
+<p class="eyebrow">Form Factory · 2. spot</p>
+<h2>Celé monstrum</h2>
+<p>Strach nemá svaly. Smrtku nahradila celá generovaná postava, natočené prostředí zůstalo.</p>
+</div>
+<aside>Druhý spot: Dreamina edit, kde se natočená smrtka nahradí monstrem a zachová se kamera i prostředí.</aside>
+</section>
+
+<section id="monstrum2" class="dark">
+<p class="eyebrow">Form Factory · 2. spot</p>
+<h2>Generace + Topaz</h2>
+<div class="trio">
+<div class="fig"><img class="media" src="media/d82911a1945c09a5252bcdf6410fcd8c.jpg" data-video="media/d810f07624725b769f3cdc6bdccef509.mp4" alt="Žena v posilovně a monstrum za ní"><p class="cap">Monstrum ve scéně</p></div>
+<div class="fig"><img class="media" src="media/2a4643e059718cc862c6c6a0ce2a5a3f.jpg" data-video="media/728e61d7b55eda5048ab9aa6c74b0b02.mp4" alt="Výstup z Dreaminy před upscalem"><p class="cap">Před Topazem</p></div>
+<div class="fig"><img class="media" src="media/7d754c412aaf374302ad3838f7d86a91.jpg" data-video="media/caa4a645bd234b4847cd9f15f5257215.mp4" alt="Stejný záběr po upscalu v Topazu"><p class="cap">Po Topazu</p></div>
+</div>
+<aside>Ukázka finálních záběrů a rozdílu před a po Topazu.</aside>
+</section>
+<section id="krizik" class="dark">
+<p class="eyebrow">Křižík · kompletně generované</p>
+<h2>Archivní fotky ožívají</h2>
+<div class="pair">
+<div class="fig"><img class="media" src="media/d36711fc6ad2f0eb01dfd4d03af6e698.jpg" alt="Původní archivní fotka výlohy prodejny Křižíkovy elektrárny"><p class="cap">Archivní předloha</p></div>
+<div class="fig"><img class="media" src="media/690a06a4d788a00670a696e966dc9622.jpg" data-video="media/3092dc9d919dda2c2ed5d4515057b397.mp4" alt="Generované video: lidé před výlohou Křižíkovy prodejny"><p class="cap">Generovaný záběr</p></div>
+</div>
+<aside>Z archivní fotky přes Nano Banana nový frame, pak rozhýbání v Higgsfieldu. Nic z toho není natočené.</aside>
+</section>
+<section id="krizik2" class="dark">
+<p class="eyebrow">Křižík · kompletně generované</p>
+<h2>Předloha → nový frame → pohyb</h2>
+<div class="quad">
+<div class="fig"><img class="media" style="height:360px" src="media/9ba05aa8b8603fcfff00db819d4638a4.jpg" alt="Archivní fotka parního stroje"><p class="cap">Předloha</p></div>
+<div class="fig"><img class="media" style="height:360px" src="media/4b3f37ce1e25f7e972244fc22dc2c329.jpg" alt="Generovaná verze parního stroje se slepicemi"><p class="cap">Nano Banana</p></div>
+<div class="fig"><img class="media" style="height:360px" src="media/4348bf9183efbaf3d350a57f722d9cf1.jpg" data-video="media/86851ba239ce7005eafff6ccc9211e75.mp4" alt="Rozpohybovaný parní stroj s kouřem a slepicemi"><p class="cap">Kling</p></div>
+<div class="fig"><img class="media" style="height:360px" src="media/a278b1624c6257b80e28de13e1573522.jpg" data-video="media/d0b1f9e9dbcff4093dc33a6f0514b69b.mp4" alt="Generovaný portrét dělníka v čepici"><p class="cap">Seedance</p></div>
+</div>
+<div class="grid" style="margin-top:8px;margin-bottom:0">
+<div class="card"><h3>Kling: myslí jako fyzik</h3><p>Realistický pohyb a fyzika, drží se promptu, ostrý obraz. Ideální na mechaniku, kouř a akci.</p></div>
+<div class="card"><h3>Seedance: myslí jako režisér</h3><p>Filmová kompozice, víc referencí najednou, drží postavu. Delší klipy a edit natočeného videa.</p></div>
+</div>
+<aside>Celý Křižík je generovaný: archiv, nové obrázky v Google Flow, pohyb v Klingu (parní stroj) a Seedance (portréty dělníků). Kling volím, když jde o fyzikálně věrný pohyb; Seedance na postavy, víc referencí a úpravy existujícího videa.</aside>
+</section>
+
+<section id="compliance" class="dark full">
+<img class="bleed" src="media/e462e654a26cc180b3169a80172ebb3e.jpg" data-video="media/a13af11eb0cc7144c07d31cc0acc23a9.mp4" alt="Compliance: žena utíká k autu, poškozená karoserie" style="position:absolute;width:1920px;height:1080px;object-fit:cover;top:50%;left:50%;transform:translate(-50%, -50%)">
+<div class="over panel">
+<p class="eyebrow">Compliance · film</p>
+<h2>Scéna s autem</h2>
+<p>Poškození karoserie přes video edit v Dreamině (Seedance). Kamera musí zůstat pixel-perfect, zbytek dočištěný v AE.</p>
+</div>
+<aside>Současný projekt, celovečerní film. Scéna SH42: poškození auta. Generuje se jen deformace, záběr zůstává natočený.</aside>
+</section>
+
+<section id="tracking" class="dark split">
+<div class="col">
+<p class="eyebrow">Compliance · film</p>
+<h2>Tracking a paint-outy</h2>
+<p>Mocha planar tracking na displeje telefonů a podlahu, obsah obrazovek vložený přes corner pin.</p>
+<p>Paint-out crash padu, stínu rigu a kabelu, Content-Aware Fill, prasklé sklo. Delivery v LOGu, ProRes 4444.</p>
+</div>
+<img class="media" src="media/3351c6946f7913bb1fe552788e3f2035.jpg" data-video="media/8497fc0c5b759b5605a84c9b4963a2b3.mp4" alt="Hozený telefon s vytrackovaným obsahem displeje">
+<aside>Tady AI nepomůže, je to řemeslo: tracking, retuše a čistá delivery pro coloristu.</aside>
+</section>
+<section id="claude" class="dark">
+<p class="eyebrow">Claude Code</p>
+<h2>AI asistent přímo v pipeline</h2>
+<div class="grid" style="grid-template-columns:1fr 1fr 1fr">
+<div class="card"><h3>After Effects</h3><p>Skripty v běžícím AE: import sekvencí, rendery, hledání kompozic.</p></div>
+<div class="card"><h3>Photoshop</h3><p>Dávkové úpravy PNG sekvencí, např. obsah displejů frame po framu.</p></div>
+<div class="card"><h3>Archiv fotek</h3><p>Třídění disků, hledání duplikátů, převody a náhledy videa.</p></div>
+<div class="card"><h3>Komunikace s kolegy</h3><p>Propojení Claudů: předávací report z .aep a VFX listu pro kolegu i jeho Clauda.</p></div>
+<div class="card"><h3>Statistiky a výpis prací</h3><p>Odpracované hodiny, kredity, přehled záběrů a co je hotové.</p></div>
+<div class="card"><h3>Fakturace</h3><p>Faktury podle šablony rovnou z výpisu prací.</p></div>
+</div>
+<p class="small">I tahle prezentace: Claude prošel chat s Ondrou a disky, vybral záběry a postavil deck.</p>
+<aside>Co děláme spolu s Claude Code: automatizace v AE a Photoshopu, orientace ve velkých projektech, předávky mezi Claudy, výkazy a fakturace.</aside>
+</section>
+
+<section id="appky" class="dark">
+<p class="eyebrow">Navíc</p>
+<h2>Aplikace a hry</h2>
+<div class="grid">
+<div class="card" style="translate:-14px 189px"><h3 style="transform:translate(-15px, 2px)">Ladička na baskytaru</h3><p>Ladění šestistrunné basy přes mikrofon, s emočním výrazem obličeje našeho zpěváka jako ručičkou.</p></div>
+<div class="card" style="min-width:0;width:816px;translate:-5px 16px;box-sizing:border-box"><h3>Simulátor fotografa</h3><p>Učí fotit ve 3D scéně. Level 1: hloubka ostrosti přes clonu.</p></div>
+<div class="card" style="translate:-15px -200px"><h3>Ketty Life Simulator</h3><p>8bitová plošinovka s bišonkem Ketty na Žižkově.</p></div>
+</div>
+<p class="small">Další nápady: simulátor fotografa jako rpg , komerční hry pro značky. Plzeňská zoo. Umělecký projekt se scénografem</p>
+<aside>Mimo video: s Claude stavím vlastní aplikace a hry. Ketty běží na GitHub Pages.</aside>
+</section>
+</div><div id="hud"></div>
+<script>
+const slides=[...document.querySelectorAll('#stage>section')];let cur=0;
+// turn img[data-video] into <video>
+document.querySelectorAll('img[data-video]').forEach(img=>{
+  const v=document.createElement('video');
+  v.src=img.dataset.video; v.poster=img.getAttribute('src'); v.className=img.className;
+  v.setAttribute('style',img.getAttribute('style')||''); v.playsInline=true; v.preload='auto';
+  const sound=img.dataset.videoSound==='on'; v.muted=!sound; v.loop=img.dataset.videoLoop!=='off';
+  v.dataset.click=img.dataset.videoStart==='click'?'1':'';
+  v.setAttribute('aria-label',img.alt); v.style.objectFit=getComputedStyle(img).objectFit||'cover';
+  v.addEventListener('click',e=>{e.stopPropagation(); v.paused?v.play():v.pause();});
+  img.replaceWith(v);
+});
+function fit(){const s=Math.min(innerWidth/1920,innerHeight/1080);const st=document.getElementById('stage');st.style.left='0';st.style.top='0';st.style.transformOrigin='0 0';st.style.transform=`translate(${(innerWidth-1920*s)/2}px,${(innerHeight-1080*s)/2}px) scale(${s})`;}
+function show(i){i=Math.max(0,Math.min(slides.length-1,i));
+  slides[cur].querySelectorAll('video').forEach(v=>{v.pause();});
+  slides[cur].classList.remove('active');cur=i;const s=slides[cur];s.classList.add('active');
+  s.querySelectorAll('video').forEach(v=>{v.currentTime=0;if(!v.dataset.click)v.play().catch(()=>{});});
+  document.getElementById('hud').textContent=(cur+1)+' / '+slides.length;location.hash=cur+1;}
+addEventListener('keydown',e=>{
+  if(['ArrowRight','ArrowDown','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();show(cur+1);}
+  else if(['ArrowLeft','ArrowUp','PageUp','Backspace'].includes(e.key)){e.preventDefault();show(cur-1);}
+  else if(e.key==='Home')show(0); else if(e.key==='End')show(slides.length-1);
+  else if(e.key==='f'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();}
+});
+addEventListener('click',e=>{ if(e.target.tagName!=='VIDEO') show(cur+ (e.clientX<innerWidth/4?-1:1)); });
+addEventListener('resize',fit); fit(); show((parseInt(location.hash.slice(1))||1)-1);
+</script></body></html>
