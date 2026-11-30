@@ -118,7 +118,7 @@ section a{color:#FF5A36}
 <h2>Keying a compositing</h2>
 <p>Kombinace podle záběru: roto, Keylight, Key Cleaner, Advanced Spill Suppressor a masky.</p>
 <div class="pair">
-<div class="fig"><img class="media" src="media/1d8b2d52980e88a6b14a1d5696aaaaab.jpg" alt="GymBeam: výsledné video" data-video="media/a92ce2ed6a3466f18fe6e6afa5074b56.mp4" data-video-start="click" data-video-sound="on" data-video-loop="off" data-video-still="clip" id="8397415b" style="width:810px;height:461px;flex:0 0 auto;transform:translate(12px, 0);box-sizing:border-box"><p class="cap">Alfa - Maska ideální k posílání mezi počítači</p></div>
+<div class="fig"><img class="media" src="media/52644f84d610b7dfdd82c6b82f7b46b1.jpg" alt="GymBeam: výsledné video" data-video="media/aa538616ba329d71555724d9f53d2455.mp4" data-video-sound="on" data-video-loop="off" id="8397415b" style="width:810px;height:461px;flex:0 0 auto;transform:translate(12px, 0);box-sizing:border-box"><p class="cap">Alfa - Maska ideální k posílání mezi počítači</p></div>
 <div class="fig"><img class="media" style="height:440px" src="media/e31be34f7f8605c186793b3152da7c62.jpg" data-video="media/7fc53de8bb79fe377ad866992fba8f69.mp4" alt="GymBeam: modelka po klíčování na pozadí s Vltavou"><p class="cap">Náhled klíče na fotce místo solidu, aby byly líp vidět hrany</p></div>
 </div>
 <p class="small" style="margin-top:24px">Hotový spot: <a href="https://www.youtube.com/watch?v=oAvRhD9zr8s">youtube.com/watch?v=oAvRhD9zr8s</a></p>
@@ -322,7 +322,7 @@ function fit(){const v=document.getElementById('view');const W=v.clientWidth||in
 function show(i){i=Math.max(0,Math.min(slides.length-1,i));
   slides[cur].querySelectorAll('video').forEach(v=>{v.pause();});
   slides[cur].classList.remove('active');cur=i;const s=slides[cur];s.classList.add('active');
-  s.querySelectorAll('video').forEach(v=>{v.currentTime=0;if(!v.dataset.click)v.play().catch(()=>{});});
+  s.querySelectorAll('video').forEach(v=>{v.currentTime=0;if(!v.dataset.click)v.play().catch(()=>{if(!v.muted){v.muted=true;v.play().catch(()=>{});}});});
   document.getElementById('hud').textContent=(cur+1)+' / '+slides.length;location.hash=cur+1;}
 addEventListener('keydown',e=>{
   if(['ArrowRight','ArrowDown','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();show(cur+1);}
