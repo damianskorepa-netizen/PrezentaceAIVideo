@@ -72,7 +72,6 @@ h1, h2 { animation:rise .6s ease-out both; }
 .over.panel { left:96px; top:96px; width:720px; }
 .cover-text.panel { left:96px; bottom:96px; width:1300px; }
 
-section a{color:#FF5A36}
 html,body{margin:0;padding:0;position:fixed;inset:0;width:100%;height:100%;background:#000;overflow:hidden;overscroll-behavior:none;touch-action:manipulation;-webkit-text-size-adjust:100%}
 #view{position:fixed;inset:0;overflow:hidden}
 #stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;transform:scale(0)}
@@ -97,6 +96,11 @@ body:hover #hud{opacity:1}
 <aside>Úvod: kdo jsem a co budu ukazovat. Nejdřív řemeslo bez AI, pak projekty, kde AI postupně převzala čím dál větší část práce.</aside>
 </section>
 
+<section id="bezai" class="accent statement">
+<p class="eyebrow ink">Část 1</p>
+<h1 class="ink">Bez AI</h1>
+<p class="lead ink">Rotoscoping, keying a compositing ručně, snímek po snímku</p>
+</section>
 <section id="greenscreen" class="dark full">
 <img class="bleed" style="position:absolute;left:0;top:0;width:1920px;height:1080px;object-fit:cover" src="media/f78cdef6cdcd4a35283bcd6290882e24.jpg" alt="Surový záběr z natáčení GymBeam: modelka na zeleném pozadí, světla a stativy">
 <div class="over panel">
@@ -121,31 +125,16 @@ body:hover #hud{opacity:1}
 </section>
 
 <section id="alfa" class="dark">
-<p class="eyebrow">GymBeam</p>
+<p class="eyebrow">Accolade</p>
 <h2>PNG alfa</h2>
 <p>Maska jako sekvence PNG: každý snímek je samostatný soubor, bezztrátově a ideálně k posílání mezi počítači.</p>
 <div class="pair">
-<div class="fig"><img class="media" style="height:540px;object-fit:contain;background:#111113" src="media/124faecf55b951d21040c1f122bc04bf.png" alt="Mřížka jednotlivých PNG snímků alfa masky dvou modelek"><p class="cap">Jednotlivé snímky ve složce</p></div>
-<div class="fig"><img class="media" style="height:540px;object-fit:contain;background:#000" src="media/58f0d22aeee6fec9154b5c1d4c8783b7.jpg" data-video="media/3dad35b95f00093e76cea84fea6292a7.mp4" alt="Stejná alfa sekvence přehraná jako video"><p class="cap">Ta samá sekvence v pohybu</p></div>
+<div class="fig"><img class="media" style="width:824px;height:531px;object-fit:contain;background:#111113" src="media/4b4e12de110f516a8d23fb3d0958d1b2.png" alt="Mřížka 210 po sobě jdoucích PNG snímků alfa masky běžícího muže"><p class="cap">210 snímků ve složce, jeden za druhým</p></div>
+<div class="fig"><img class="media" style="width:772px;height:531px;object-fit:contain;background:#000" src="media/443ae3a3d743878050a454bd384a4b1e.jpg" data-video="media/dc65167165a740a85d3deb27e464fe81.mp4" alt="Stejná alfa sekvence přehraná jako video"><p class="cap">Ta samá sekvence v pohybu</p></div>
 </div>
-<aside>Alfa ze záběru se dvěma modelkami, hodně pohybu, vlasy a ruce. Vlevo, jak to vypadá ve složce, vpravo celá sekvence přehraná.</aside>
+<aside>Alfa z Accolade: běžící muž, ručně rotoskopovaná maska, 210 po sobě jdoucích snímků. Vlevo, jak to vypadá ve složce, vpravo ta samá sekvence přehraná.</aside>
 </section>
 
-<section id="bezai" class="accent statement">
-<p class="eyebrow ink">Část 1</p>
-<h1 class="ink">Bez AI</h1>
-<p class="lead ink">Rotoscoping, keying a compositing ručně, snímek po snímku</p>
-</section>
-<section id="kosice" class="dark split">
-<div class="col">
-<p class="eyebrow">Klip Košice</p>
-<h2 style="translate:0 1px">Rotoscoping ručně</h2>
-<p>Postavy vyřezané maskou snímek po snímku. Animované garbage matte, Rotobrush, Refine Edge.</p>
-<p>Hodiny práce na pár sekund záběru, ale tady jsem se naučil, jak má čistý okraj vypadat.</p>
-</div>
-<img class="media" alt="Záběr z klipu Košice (doplnit)">
-<aside>Sem doplnit still nebo kousek klipu Košice, na discích jsem ho nenašel.</aside>
-</section>
 <section id="rozhlas" class="dark">
 <p class="eyebrow">Český rozhlas</p>
 <h2>Hodiny</h2>
@@ -287,8 +276,8 @@ const slides=[...document.querySelectorAll('#stage>section')];let cur=0;
 document.querySelectorAll('img[data-video]').forEach(img=>{
   const v=document.createElement('video');
   v.src=img.dataset.video; v.poster=img.getAttribute('src'); v.className=img.className;
-  v.setAttribute('style',img.getAttribute('style')||''); v.playsInline=true; v.preload='auto';
-  const sound=img.dataset.videoSound==='on'; v.muted=!sound; v.loop=img.dataset.videoLoop!=='off';
+  v.setAttribute('style',img.getAttribute('style')||''); v.playsInline=true; v.setAttribute('playsinline',''); v.setAttribute('webkit-playsinline',''); v.preload='auto';
+  const sound=img.dataset.videoSound==='on'; v.muted=!sound; v.defaultMuted=!sound; if(!sound)v.setAttribute('muted',''); v.loop=img.dataset.videoLoop!=='off';
   v.dataset.click=img.dataset.videoStart==='click'?'1':'';
   v.setAttribute('aria-label',img.alt); v.style.objectFit=getComputedStyle(img).objectFit||'cover';
   v.addEventListener('click',e=>{e.stopPropagation(); v.paused?v.play():v.pause();});
