@@ -71,6 +71,7 @@ h1, h2 { animation:rise .6s ease-out both; }
 .over.panel { left:96px; top:96px; width:720px; }
 .cover-text.panel { left:96px; bottom:96px; width:1300px; }
 
+section a{color:#FF5A36}
 html,body{margin:0;height:100%;background:#000;overflow:hidden}
 #stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:0 0}
 #stage>section{position:absolute;inset:0;width:1920px;height:1080px;box-sizing:border-box;overflow:hidden;display:none}
@@ -94,6 +95,40 @@ body:hover #hud{opacity:1}
 <aside>Úvod: kdo jsem a co budu ukazovat. Nejdřív řemeslo bez AI, pak projekty, kde AI postupně převzala čím dál větší část práce.</aside>
 </section>
 
+<section id="greenscreen" class="dark full">
+<img class="bleed" style="position:absolute;left:0;top:0;width:1920px;height:1080px;object-fit:cover" src="media/f78cdef6cdcd4a35283bcd6290882e24.jpg" alt="Surový záběr z natáčení GymBeam: modelka na zeleném pozadí, světla a stativy">
+<div class="over panel">
+<p class="eyebrow">GymBeam · surový záběr</p>
+<h2>Green screen</h2>
+<p>Takhle vypadal záběr, než se do něj začalo sahat: plochý LOG, zelené plátno, světla a stativy v obraze.</p>
+<p>Nástroje pro výběr: Keylight, Key Cleaner, Advanced Spill Suppressor, Rotobrush a ruční masky.</p>
+</div>
+<aside>Surový plate z natáčení GymBeam. Zelená není všude stejná, v záběru jsou stativy a světla, takže samotný klíč nestačí: kombinuje se s rotoscopingem a maskami.</aside>
+</section>
+
+<section id="accolade" class="dark">
+<p class="eyebrow">GymBeam</p>
+<h2>Keying a compositing</h2>
+<p>Kombinace podle záběru: roto, Keylight, Key Cleaner, Advanced Spill Suppressor a masky.</p>
+<div class="pair">
+<div class="fig"><img class="media" src="media/1d8b2d52980e88a6b14a1d5696aaaaab.jpg" alt="GymBeam: výsledné video" data-video="media/a92ce2ed6a3466f18fe6e6afa5074b56.mp4" data-video-start="click" data-video-sound="on" data-video-loop="off" data-video-still="clip" id="8397415b" style="width:810px;height:461px;flex:0 0 auto;transform:translate(12px, 0);box-sizing:border-box"><p class="cap">Alfa - Maska ideální k posílání mezi počítači</p></div>
+<div class="fig"><img class="media" style="height:440px" src="media/e31be34f7f8605c186793b3152da7c62.jpg" data-video="media/7fc53de8bb79fe377ad866992fba8f69.mp4" alt="GymBeam: modelka po klíčování na pozadí s Vltavou"><p class="cap">Náhled klíče na fotce místo solidu, aby byly líp vidět hrany</p></div>
+</div>
+<p class="small" style="margin-top:24px">Hotový spot: <a href="https://www.youtube.com/watch?v=oAvRhD9zr8s">youtube.com/watch?v=oAvRhD9zr8s</a></p>
+<aside>GymBeam: klíčování modelek a jejich zasazení do nového pozadí. Proxy DNxHR, LUT od coloristy, 16 bitů. Klasická postprodukce, žádná generace.</aside>
+</section>
+
+<section id="alfa" class="dark">
+<p class="eyebrow">GymBeam</p>
+<h2>PNG alfa</h2>
+<p>Maska jako sekvence PNG: každý snímek je samostatný soubor, bezztrátově a ideálně k posílání mezi počítači.</p>
+<div class="pair">
+<div class="fig"><img class="media" style="height:540px;object-fit:contain;background:#111113" src="media/124faecf55b951d21040c1f122bc04bf.png" alt="Mřížka jednotlivých PNG snímků alfa masky dvou modelek"><p class="cap">Jednotlivé snímky ve složce</p></div>
+<div class="fig"><img class="media" style="height:540px;object-fit:contain;background:#000" src="media/58f0d22aeee6fec9154b5c1d4c8783b7.jpg" data-video="media/3dad35b95f00093e76cea84fea6292a7.mp4" alt="Stejná alfa sekvence přehraná jako video"><p class="cap">Ta samá sekvence v pohybu</p></div>
+</div>
+<aside>Alfa ze záběru se dvěma modelkami, hodně pohybu, vlasy a ruce. Vlevo, jak to vypadá ve složce, vpravo celá sekvence přehraná.</aside>
+</section>
+
 <section id="bezai" class="accent statement">
 <p class="eyebrow ink">Část 1</p>
 <h1 class="ink">Bez AI</h1>
@@ -109,18 +144,6 @@ body:hover #hud{opacity:1}
 <img class="media" alt="Záběr z klipu Košice (doplnit)">
 <aside>Sem doplnit still nebo kousek klipu Košice, na discích jsem ho nenašel.</aside>
 </section>
-<section id="accolade" class="dark">
-<p class="eyebrow">GymBeam</p>
-<h2>Keying a compositing</h2>
-<p>Kombinace podle záběru: roto, Keylight, Key Cleaner, Advanced Spill Suppressor a masky.</p>
-<div class="pair">
-<div class="fig"><img class="media" src="media/1d8b2d52980e88a6b14a1d5696aaaaab.jpg" alt="GymBeam: výsledné video" data-video="media/a92ce2ed6a3466f18fe6e6afa5074b56.mp4" data-video-start="click" data-video-sound="on" data-video-loop="off" data-video-still="clip" id="8397415b" style="width:810px;height:461px;flex:0 0 auto;transform:translate(12px, 0);box-sizing:border-box"><p class="cap">Alfa - Maska ideální k posílání mezi počítači</p></div>
-<div class="fig"><img class="media" style="height:440px" src="media/e31be34f7f8605c186793b3152da7c62.jpg" data-video="media/7fc53de8bb79fe377ad866992fba8f69.mp4" alt="GymBeam: modelka po klíčování na pozadí s Vltavou"><p class="cap">Náhled klíče na fotce místo solidu, aby byly líp vidět hrany</p></div>
-</div>
-<p class="small" style="margin-top:24px">Hotový spot: <a href="https://www.youtube.com/watch?v=oAvRhD9zr8s" style="color:#FF5A36">youtube.com/watch?v=oAvRhD9zr8s</a></p>
-<aside>GymBeam: klíčování modelek a jejich zasazení do nového pozadí. Proxy DNxHR, LUT od coloristy, 16 bitů. Klasická postprodukce, žádná generace.</aside>
-</section>
-
 <section id="rozhlas" class="dark">
 <p class="eyebrow">Český rozhlas</p>
 <h2>Hodiny</h2>
